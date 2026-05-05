@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Booking Confirmed</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; }
+        header { background: #1a3a6b; color: white; padding: 18px 40px; }
+        header h1 { font-size: 1.4rem; font-weight: 600; }
+        nav { background: #24509a; padding: 0 40px; }
+        nav a { display: inline-block; color: #cdd8f0; text-decoration: none;
+                padding: 11px 18px; font-size: 0.9rem; }
+        nav a:hover { color: white; background: rgba(255,255,255,0.1); }
+        .content { max-width: 560px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 8px; padding: 36px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+        .check { font-size: 3rem; margin-bottom: 14px; }
+        h2 { font-size: 1.5rem; color: #2a7a2a; margin-bottom: 8px; }
+        .subtitle { color: #666; font-size: 0.9rem; margin-bottom: 28px; }
+        .details { background: #f8f9fc; border-radius: 6px; padding: 20px;
+                   text-align: left; margin-bottom: 28px; }
+        .details p { font-size: 0.9rem; margin-bottom: 8px; color: #444; }
+        .details p:last-child { margin-bottom: 0; }
+        .details strong { color: #1a3a6b; min-width: 130px; display: inline-block; }
+        .conf-num { font-size: 0.82rem; color: #999; margin-bottom: 28px; }
+        .btn { display: inline-block; background: #24509a; color: white;
+               text-decoration: none; padding: 11px 26px; border-radius: 4px;
+               font-size: 0.9rem; font-weight: 600; margin: 6px; }
+        .btn:hover { background: #1a3a6b; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-secondary:hover { background: #ddd; }
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #999; margin-top: 40px; }
+    </style>
+</head>
+<body>
+<header><h1>SJSU Academic Advising</h1></header>
+<nav>
+    <a href="/">Home</a>
+    <a href="/slots">View Slots</a>
+    <a href="/appointments">My Appointments</a>
+</nav>
+<div class="content">
+    <div class="card">
+        <div class="check">✅</div>
+        <h2>Appointment Confirmed!</h2>
+        <p class="subtitle">Your advising session has been successfully booked.</p>
+
+        <div class="details">
+            <p><strong>Student:</strong>   <span th:text="${appointment.studentName}">Name</span></p>
+            <p><strong>Advisor:</strong>   <span th:text="${appointment.advisorName}">Name</span></p>
+            <p><strong>Service:</strong>   <span th:text="${appointment.serviceName}">Type</span></p>
+            <p><strong>Date &amp; Time:</strong> <span th:text="${appointment.startTime}">Time</span></p>
+            <p><strong>End Time:</strong>  <span th:text="${appointment.endTime}">Time</span></p>
+            <p><strong>Status:</strong>
+                <span style="color:#2a7a2a; font-weight:600;"
+                      th:text="${appointment.status}">confirmed</span>
+            </p>
+        </div>
+
+        <p class="conf-num">
+            Confirmation #<span th:text="${appointment.appointmentId}">0</span>
+            &nbsp;|&nbsp; Booked at <span th:text="${appointment.bookedAt}">time</span>
+        </p>
+
+        <a class="btn" href="/slots">Book Another Slot</a>
+        <a class="btn btn-secondary" href="/appointments">View All Appointments</a>
+    </div>
+</div>
+<footer>CMPE 172 – Academic Advising Appointment System | Arjun Gill</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Academic Advising – Home</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; }
+        header { background: #1a3a6b; color: white; padding: 18px 40px; }
+        header h1 { font-size: 1.4rem; font-weight: 600; }
+        header p  { font-size: 0.85rem; opacity: 0.75; margin-top: 3px; }
+        nav { background: #24509a; padding: 0 40px; }
+        nav a { display: inline-block; color: #cdd8f0; text-decoration: none;
+                padding: 11px 18px; font-size: 0.9rem; }
+        nav a:hover { color: white; background: rgba(255,255,255,0.1); }
+        .hero { background: linear-gradient(135deg, #1a3a6b, #24509a);
+                color: white; text-align: center; padding: 60px 40px; }
+        .hero h2 { font-size: 2rem; margin-bottom: 12px; }
+        .hero p  { font-size: 1rem; opacity: 0.85; margin-bottom: 28px; }
+        .btn { display: inline-block; background: #f0a500; color: #1a1a1a;
+               text-decoration: none; padding: 12px 30px; border-radius: 4px;
+               font-weight: 600; font-size: 1rem; margin: 6px; }
+        .btn:hover { background: #d4910a; }
+        .btn-outline { background: transparent; border: 2px solid white; color: white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.15); }
+        .cards { display: flex; gap: 24px; padding: 40px; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; border-radius: 8px; padding: 28px 24px;
+                width: 220px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+        .card .icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .card h3 { font-size: 1rem; margin-bottom: 8px; color: #1a3a6b; }
+        .card p  { font-size: 0.85rem; color: #666; line-height: 1.5; }
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #999; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>SJSU Academic Advising</h1>
+    <p>Appointment Scheduling System</p>
+</header>
+<nav>
+    <a href="/">Home</a>
+    <a href="/slots">View Slots</a>
+    <a href="/appointments">My Appointments</a>
+</nav>
+<div class="hero">
+    <h2>Schedule Your Advising Session</h2>
+    <p>Browse available time slots and book an appointment with your advisor.</p>
+    <a class="btn" href="/slots">View Available Slots</a>
+    <a class="btn btn-outline" href="/appointments">View Appointments</a>
+</div>
+<div class="cards">
+    <div class="card">
+        <div class="icon">📅</div>
+        <h3>Browse Slots</h3>
+        <p>See all open advising time slots and pick the one that works for you.</p>
+    </div>
+    <div class="card">
+        <div class="icon">✏️</div>
+        <h3>Book an Appointment</h3>
+        <p>Select a slot, choose your advising service type, and confirm your booking.</p>
+    </div>
+    <div class="card">
+        <div class="icon">📋</div>
+        <h3>View Appointments</h3>
+        <p>Check all scheduled advising appointments and their current status.</p>
+    </div>
+</div>
+<footer>CMPE 172 – Academic Advising Appointment System | Arjun Gill</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+###
+### 6 different working endpoints implemented
+
+### Home Page
+GET http://localhost:8080/
+###
+
+### View Available Slots
+GET http://localhost:8080/slots
+###
+
+### View All Appointments
+GET http://localhost:8080/appointments
+
+###
+### Book Form - Slot 1
+GET http://localhost:8080/book?slotId=1
+###
+
+### Book Form - Slot 2
+GET http://localhost:8080/book?slotId=2
+###
+
+### Confirmation Page - Appointment 1
+GET http://localhost:8080/confirmation/1
